@@ -74,16 +74,18 @@ class ModuleController extends ModuleAbstractController
      */
     #[AdminSecurity("is_granted('read', 'ADMINMODULESSF_')")]
     public function manageAction(
+        Request $request,
         AdminModuleDataProvider $modulesProvider,
         CategoriesProvider $categoriesProvider
     ): Response {
+        //var_dump($request->query->all()); die;
+
         $installedProducts = $this->getModuleRepository()->getList();
 
         $moduleErrors = $installedProducts->getErrors();
         foreach ($moduleErrors as $moduleError) {
             $this->addFlash('warning', $moduleError->getMessage());
         }
-
         $categories = $this->getCategories($categoriesProvider, $modulesProvider, $installedProducts);
         $bulkActions = [
             'bulk-install' => $this->trans('Install', [], 'Admin.Modules.Actions'),
@@ -93,7 +95,8 @@ class ModuleController extends ModuleAbstractController
             'bulk-reset' => $this->trans('Reset', [], 'Admin.Modules.Actions'),
             'bulk-delete' => $this->trans('Delete', [], 'Admin.Modules.Actions'),
         ];
-
+        
+        $categoryFilter = $request->query->get('category');
         return $this->render(
             '@PrestaShop/Admin/Module/manage.html.twig',
             [
@@ -109,6 +112,7 @@ class ModuleController extends ModuleAbstractController
                 'requireFilterStatus' => true,
                 'level' => $this->getAuthorizationLevel(self::CONTROLLER_NAME),
                 'errorMessage' => $this->trans('You do not have permission to add this.', [], 'Admin.Notifications.Error'),
+                'defaultCategory' => $categories['categories']->subMenu[$categoryFilter]->name
             ]
         );
     }

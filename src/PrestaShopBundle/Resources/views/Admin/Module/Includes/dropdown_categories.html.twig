@@ -27,7 +27,7 @@
     {% set refMenu = menu.refMenu %}
     <div id="{{ refMenu }}" class="dropdown-label" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-flip="false">
       <span class="js-selected-item selected-item module-category-selector-label">
-        {{ 'All categories'|trans({}, 'Admin.Modules.Feature') }}
+        {{ defaultCategory|trans({}, 'Admin.Modules.Feature') }}
       </span>
       <i class="material-icons arrow-down float-right">keyboard_arrow_down</i>
     </div>
